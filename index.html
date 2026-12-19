@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10243a"><title>ÉVALIA 2.0 — École Élémentaire Patacour</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<style>
+:root{--navy:#10243a;--navy2:#1d4668;--gold:#d5ad62;--bg:#f2f5f8;--ink:#1b2b3b;--muted:#718096;--line:#dce4ec;--white:#fff;--green:#16845b;--red:#b43d48}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:19px max(18px,calc((100% - 1250px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:47px;height:47px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:#f0d18b;font-weight:900;font-size:25px}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand p{margin:2px 0 0;color:#c7d5e1;font-size:11px;letter-spacing:1px}.header-right{text-align:right;color:#dbe7ef;font-size:11px}
+main{max-width:1250px;margin:20px auto;padding:0 16px 45px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 15px}
+button,.filebtn{border:0;border-radius:9px;padding:9px 13px;font:650 12px inherit;cursor:pointer;background:#e8eef3;color:#263d52}button:hover{filter:brightness(.96)}button.primary{background:var(--navy);color:white}button.gold{background:var(--gold);color:#263343}button.green{background:#e1f4eb;color:#126b49}button.red{background:#fbe8e9;color:#a3313d}button.ghost{background:#edf2f6}
+.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 12px}.tabs button{white-space:nowrap;background:#e5ebf0}.tabs button.active{background:var(--navy);color:white}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #17263808}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.panel h2{font-size:15px;margin:0;color:var(--navy)}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#b18b43;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.field label{display:block;font-size:11px;color:#536579;font-weight:700;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #d6e0e8;border-radius:8px;padding:9px 10px;background:#fbfcfd;font:inherit;color:var(--ink);min-width:0}.field input:focus,.field select:focus{outline:2px solid #245b8720;border-color:#245b87}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.metric{border:1px solid #e4eaf0;background:#f7f9fb;border-radius:11px;padding:12px}.metric span{display:block;color:#6c7d8e;font-size:10px;text-transform:uppercase;letter-spacing:.7px}.metric strong{display:block;color:var(--navy);font-size:22px;margin-top:3px}.metric small{color:#8291a1;font-size:10px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:9px}table{width:100%;border-collapse:collapse;min-width:700px}th{background:#f0f4f7;color:#596b7e;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:10px}td{padding:9px 10px;border-top:1px solid #e8edf2}td input{width:78px;padding:7px;border:1px solid #d9e2e9;border-radius:7px;text-align:center;font:inherit}td.name input{width:100%;min-width:130px;text-align:left}.subname{font-weight:700;color:#263d52}.muted{color:var(--muted);font-size:11px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spacer{flex:1}.empty{text-align:center;padding:22px;color:#8795a5}.tag{display:inline-block;padding:3px 7px;border-radius:20px;background:#edf3f7;color:#476176;font-size:10px}
+.rank1{color:#a87922;font-weight:800}.pass{color:var(--green);font-weight:700}.fail{color:var(--red);font-weight:700}
+.hidden{display:none!important}.hint{font-size:11px;color:#78889a;margin-top:9px}.studentline{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf1f4}.studentline:last-child{border:0}
+footer{text-align:center;color:#8795a5;font-size:10px;padding:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header{padding:15px}.header-right{text-align:left}.panel{padding:13px}.grid{grid-template-columns:1fr 1fr}.toolbar button{flex:1;justify-content:center}}
+@media print{body{background:white;font-size:10px}header{background:white!important;color:#10243a;padding:0 0 10px;border-bottom:2px solid #10243a}.no-print,.tabs,footer{display:none!important}main{max-width:none;padding:0;margin:8px 0}.panel{box-shadow:none;border:0;padding:7px 0;margin:0}.tablewrap{border:0}table{min-width:0}th{background:#edf1f4!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}td,th{padding:5px}.metric{padding:7px}.metric strong{font-size:15px}.grid{gap:5px}.field input,.field select{border:0;padding:1px;background:white}.print-only{display:block!important}}
+.print-only{display:none}
+</style></head><body>
+<header><div class="brand"><div class="logo">É</div><div><h1>ÉVALIA <span style="color:#e2c47f">2.0</span></h1><p>GESTION DES ESSAIS SCOLAIRES · MODE ENSEIGNANT</p></div></div><div class="header-right"><b>ÉCOLE ÉLÉMENTAIRE PATACOUR</b><br><span id="net">Application prête · hors ligne disponible</span></div></header>
+<main>
+<div class="toolbar no-print">
+<button class="primary" onclick="newExam()">＋ Nouvel essai</button><button class="gold" onclick="saveCurrent()">▣ Enregistrer les notes</button>
+<button onclick="printCurrent()">⎙ Bulletin PDF / impression</button><button onclick="printClass()">▤ Relevé de classe PDF</button>
+<button class="green" onclick="exportBackup()">⇩ Sauvegarde complète</button><button onclick="document.getElementById('restore').click()">⇧ Restaurer</button><input id="restore" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
+</div>
+<nav class="tabs no-print">
+<button class="active" data-tab="dashboard" onclick="tab('dashboard',this)">Tableau de bord</button>
+<button data-tab="saisie" onclick="tab('saisie',this)">Saisie des notes</button>
+<button data-tab="eleves" onclick="tab('eleves',this)">Élèves</button>
+<button data-tab="archives" onclick="tab('archives',this)">Archives des essais</button>
+<button data-tab="statistiques" onclick="tab('statistiques',this)">Statistiques</button>
+</nav>
+
+<section id="dashboard">
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">VUE D’ENSEMBLE</div><h2>Tableau de bord de la classe</h2></div><span class="tag">Mode simple · 1 classe</span></div>
+<div class="cards">
+<div class="metric"><span>Effectif total</span><strong id="kEffectif">0</strong><small>élèves enregistrés</small></div>
+<div class="metric"><span>Filles / garçons</span><strong id="kFG">0 / 0</strong><small>répartition de la classe</small></div>
+<div class="metric"><span>Moyenne de classe</span><strong id="kMoy">—</strong><small>sur 10 · essai actif</small></div>
+<div class="metric"><span>Réussite ≥ 4/10</span><strong id="kRate">—</strong><small>taux de réussite</small></div>
+</div>
+<div class="grid">
+<div class="field"><label>École</label><input value="École Élémentaire Patacour" readonly></div>
+<div class="field"><label>Classe unique gérée</label><input id="className" placeholder="Ex. CE1 / CM2"></div>
+<div class="field"><label>Maître de la classe</label><input id="teacher" placeholder="Nom et prénom"></div>
+<div class="field"><label>Année scolaire</label><input id="year" value="2026-2027"></div>
+<div class="field"><label>Date de l’essai</label><input id="examDate" type="date"></div>
+<div class="field"><label>Numéro de l’essai</label><input id="examNo" placeholder="Essai n° 1"></div>
+<div class="field"><label>Élève actif</label><select id="studentPick" onchange="chooseStudent(this.value)"><option value="">— Sélectionner —</option></select></div>
+<div class="field"><label>Essai enregistré actif</label><select id="examPick" onchange="loadExam(this.value)"><option value="">— Essai en cours —</option></select></div>
+</div>
+<p class="hint">Les données sont enregistrées dans le navigateur de cet appareil. Exportez une sauvegarde JSON pour les transférer ou les conserver.</p>
+</div>
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">PALMARÈS</div><h2>Meilleurs résultats de l’essai actif</h2></div><button class="ghost no-print" onclick="tab('statistiques',document.querySelector('[data-tab=statistiques]'))">Voir les statistiques</button></div><div id="topList" class="empty">Aucun résultat enregistré.</div></div>
+</section>
+
+<section id="saisie" class="hidden">
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">ÉVALUATION</div><h2>Saisie des notes de l’élève</h2></div><span class="tag">Calcul automatique</span></div>
+<div class="row no-print" style="margin-bottom:12px"><div class="field" style="min-width:220px;flex:1"><label>Élève</label><select id="studentPick2" onchange="chooseStudent(this.value)"><option value="">— Sélectionner un élève —</option></select></div><button class="primary" onclick="saveCurrent()">Enregistrer cet élève</button></div>
+<div class="tablewrap"><table><thead><tr><th>Discipline / rubrique</th><th>Note obtenue</th><th>Barème</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+<div class="cards" style="margin-top:13px">
+<div class="metric"><span>Total obtenu</span><strong id="total">0 / 290</strong></div><div class="metric"><span>Moyenne / 10</span><strong id="average">0,00</strong></div><div class="metric"><span>Rang</span><strong id="rank">—</strong></div><div class="metric"><span>Appréciation</span><strong id="appreciation" style="font-size:14px">—</strong></div>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="field"><label>Proposition de passage</label><select id="promotion"><option>À décider</option><option>Admis(e) en classe supérieure</option><option>Autorisé(e) à redoubler</option><option>À examiner en conseil des maîtres</option></select></div>
+<div class="field"><label>Appréciation personnalisée</label><input id="customApp" placeholder="Facultatif"></div>
+</div><p class="hint">Moyenne sur 10 = total obtenu ÷ barème applicable × 10. L’arabe est facultatif : sans note, ses 10 points sont retirés du barème. Rang calculé sur les résultats enregistrés pour l’essai actif.</p>
+</div>
+</section>
+
+<section id="eleves" class="hidden">
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">GESTION DE LA CLASSE</div><h2>Répertoire des élèves</h2></div></div>
+<div class="grid">
+<div class="field"><label>Nom et prénom de l’élève</label><input id="studentName" placeholder="Nom complet"></div>
+<div class="field"><label>Sexe</label><select id="studentSex"><option value="">Non précisé</option><option value="F">Fille</option><option value="G">Garçon</option></select></div>
+<div class="field"><label>Numéro / identifiant (facultatif)</label><input id="studentCode" placeholder="N° matricule"></div>
+<div class="field" style="align-self:end"><button class="primary" onclick="addStudent()">＋ Ajouter l’élève</button></div>
+</div><div id="studentRoster" style="margin-top:14px" class="empty">Aucun élève.</div>
+</div></section>
+
+<section id="archives" class="hidden">
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">MÉMOIRE PÉDAGOGIQUE</div><h2>Essais déjà effectués</h2></div></div><div id="examArchives" class="empty">Aucun essai sauvegardé.</div></div>
+</section>
+
+<section id="statistiques" class="hidden">
+<div class="panel"><div class="panelhead"><div><div class="eyebrow">ANALYSE DES RÉSULTATS</div><h2>Statistiques de l’essai actif</h2></div><button class="ghost no-print" onclick="downloadCSV()">↓ Exporter CSV</button></div>
+<div class="cards"><div class="metric"><span>Meilleure moyenne</span><strong id="best">—</strong></div><div class="metric"><span>Moyenne la plus basse</span><strong id="low">—</strong></div><div class="metric"><span>Admis ≥ 4/10</span><strong id="passed">0</strong></div><div class="metric"><span>En dessous de 4/10</span><strong id="below">0</strong></div></div>
+<div id="statsTable" class="empty">Les statistiques apparaîtront après la saisie des notes.</div></div>
+</section>
+
+<section id="printArea" class="print-only"></section>
+</main><footer>ÉVALIA 2.0 · École Élémentaire Patacour · Gestion locale des essais scolaires</footer>
+<script>
+const subjects=[["Ress. LC",40],["Comp. LC",60],["Ress. Maths",40],["Comp. Maths",60],["Ress. DM",24],["Comp. DM",16],["Ress. EDD",24],["Comp. EDD",16],["Arts PL",10],["Arabe (facultatif)",10]];
+const $=x=>document.getElementById(x);let pupils=[],tests=[],activeTest=null,activePupil=null,marks={};
+const metaFields=["className","teacher","year","examDate","examNo"];
+function uuid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function fmt(n,d=2){return Number(n).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function calc(m){let total=0,max=0;subjects.forEach(([_,v],i)=>{if(i===9&&(m[i]===undefined||m[i]===""))return;max+=v;if(m[i]!==undefined&&m[i]!=="")total+=Number(m[i])});return{total,max,avg:max?total/max*10:0}}
+function rating(a){return a>=8.5?"Excellent":a>=7?"Très bien":a>=5?"Bien":a>=4?"Assez bien":a>=3?"Insuffisant":"Faible"}
+function active(){return tests.find(t=>t.id===activeTest)}
+function saveLocal(){localStorage.setItem("evalia2_pupils",JSON.stringify(pupils));localStorage.setItem("evalia2_tests",JSON.stringify(tests))}
+function currentMeta(){return Object.fromEntries(metaFields.map(k=>[k,$(k).value]))}
+function persistCurrent(){if(!activePupil)return;let t=active();if(!t)return;t.records[activePupil]={marks:{...marks},promotion:$("promotion").value,custom:$("customApp").value}}
+function saveCurrent(){if(!activeTest){if(!$("examNo").value.trim())return alert("Indiquez le numéro de l’essai.");activeTest=uuid();tests.unshift({id:activeTest,meta:currentMeta(),records:{},created:new Date().toISOString()})}let t=active();t.meta=currentMeta();if(activePupil){t.records[activePupil]={marks:{...marks},promotion:$("promotion").value,custom:$("customApp").value}}else return alert("Sélectionnez un élève avant d’enregistrer ses notes.");saveLocal();refresh();alert("Notes de l’élève enregistrées dans l’essai.")}
+function addStudent(){let name=$("studentName").value.trim();if(!name)return alert("Saisissez le nom de l’élève.");pupils.push({id:uuid(),name,sex:$("studentSex").value,code:$("studentCode").value.trim()});$("studentName").value="";$("studentCode").value="";$("studentSex").value="";saveLocal();refresh();chooseStudent(pupils[pupils.length-1].id)}
+function chooseStudent(id){if(activePupil&&activePupil!==id)persistCurrent();activePupil=id||null;let t=active();let r=t?.records?.[id];marks=r?{...r.marks}:{};$("promotion").value=r?.promotion||"À décider";$("customApp").value=r?.custom||"";$("studentPick").value=id||"";$("studentPick2").value=id||"";renderScores();refreshMetrics()}
+function renderScores(){$("scoreRows").innerHTML=subjects.map(([n,m],i)=>`<tr><td><b>${n}</b></td><td><input type="number" min="0" max="${m}" step=".25" id="mark${i}" value="${marks[i]??""}" oninput="setMark(${i},this)"></td><td class="muted">/ ${m}</td></tr>`).join("");refreshMetrics()}
+function setMark(i,el){let max=subjects[i][1],v=el.value;if(v!==""&&(+v<0||+v>max)){el.value=Math.min(max,Math.max(0,+v));v=el.value}if(v==="")delete marks[i];else marks[i]=+v;refreshMetrics()}
+function results(){let t=active();if(!t)return[];return Object.entries(t.records).map(([id,r])=>{let p=pupils.find(x=>x.id===id),c=calc(r.marks);return p?{id,name:p.name,sex:p.sex,...c,record:r}:null}).filter(Boolean).sort((a,b)=>b.avg-a.avg||b.total-a.total)}
+function currentRank(){let arr=results();if(activePupil&&!active()?.records?.[activePupil])arr.push({id:activePupil,...calc(marks)});arr.sort((a,b)=>b.avg-a.avg);return arr.findIndex(x=>x.id===activePupil)+1}
+function refreshMetrics(){let c=calc(marks);$("total").textContent=`${fmt(c.total)} / ${c.max}`;$("average").textContent=fmt(c.avg);let rk=currentRank();$("rank").textContent=rk>0?rk+(rk===1?"er":"e"):"—";$("appreciation").textContent=$("customApp").value.trim()||rating(c.avg)}
+function refresh(){let opts='<option value="">— Sélectionner un élève —</option>'+pupils.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");$("studentPick").innerHTML=opts;$("studentPick2").innerHTML=opts;if(activePupil){$("studentPick").value=activePupil;$("studentPick2").value=activePupil}
+let testOpts='<option value="">— Essai en cours —</option>'+tests.map(t=>`<option value="${t.id}">${esc(t.meta.examNo||"Essai")} · ${esc(t.meta.examDate||"")}</option>`).join("");$("examPick").innerHTML=testOpts;$("examPick").value=activeTest||"";
+let countF=pupils.filter(p=>p.sex==="F").length,countG=pupils.filter(p=>p.sex==="G").length;let arr=results();let avg=arr.length?arr.reduce((s,x)=>s+x.avg,0)/arr.length:0;$("kEffectif").textContent=pupils.length;$("kFG").textContent=countF+" / "+countG;$("kMoy").textContent=arr.length?fmt(avg):"—";$("kRate").textContent=arr.length?fmt(arr.filter(x=>x.avg>=4).length/arr.length*100,1)+" %":"—";
+$("studentRoster").innerHTML=pupils.length?pupils.map((p,i)=>`<div class="studentline"><div><b>${esc(p.name)}</b> <span class="tag">${p.sex==="F"?"Fille":p.sex==="G"?"Garçon":"Sexe non précisé"}</span><br><small class="muted">${esc(p.code||"Sans matricule")}</small></div><div><button onclick="editPupil('${p.id}')">Modifier</button> <button class="red" onclick="deletePupil('${p.id}')">Retirer</button></div></div>`).join(""):"Aucun élève enregistré.";
+$("examArchives").innerHTML=tests.length?tests.map(t=>`<div class="studentline"><div><b>${esc(t.meta.examNo||"Essai sans numéro")} — ${esc(t.meta.className||"Classe non précisée")}</b><br><small class="muted">${esc(t.meta.examDate||"")} · ${esc(t.meta.teacher||"")} · ${Object.keys(t.records).length} élève(s)</small></div><div><button onclick="loadExam('${t.id}')">Ouvrir</button> <button class="red" onclick="deleteTest('${t.id}')">Supprimer</button></div></div>`).join(""):"Aucun essai sauvegardé.";
+let top=arr.slice(0,5);$("topList").innerHTML=top.length?top.map((x,i)=>`<div class="studentline"><div><b class="${i===0?'rank1':''}">${i+1}. ${esc(x.name)}</b><br><small class="muted">${rating(x.avg)}</small></div><b>${fmt(x.avg)} / 10</b></div>`).join(""):"Aucun résultat enregistré.";
+$("best").textContent=arr.length?fmt(arr[0].avg):"—";$("low").textContent=arr.length?fmt(arr[arr.length-1].avg):"—";$("passed").textContent=arr.filter(x=>x.avg>=4).length;$("below").textContent=arr.filter(x=>x.avg<4).length;
+$("statsTable").innerHTML=arr.length?`<div class="tablewrap"><table><thead><tr><th>Rang</th><th>Élève</th><th>Total</th><th>Moyenne /10</th><th>Appréciation</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td>${i+1}${i===0?"er":"e"}</td><td>${esc(x.name)}</td><td>${fmt(x.total)} / ${x.max}</td><td><b>${fmt(x.avg)}</b></td><td>${rating(x.avg)}</td></tr>`).join("")}</tbody></table></div>`:"Les statistiques apparaîtront après la saisie des notes."}
+}
+function newExam(){if(activePupil)persistCurrent();activeTest=uuid();tests.unshift({id:activeTest,meta:{...currentMeta(),examNo:""},records:{},created:new Date().toISOString()});$("examNo").value="";$("examDate").value=new Date().toISOString().slice(0,10);if(activePupil)chooseStudent(activePupil);saveLocal();refresh();tab("saisie",document.querySelector('[data-tab=saisie]'))}
+function loadExam(id){if(!id)return;persistCurrent();activeTest=id;let t=active();metaFields.forEach(k=>$(k).value=t.meta[k]||"");let first=Object.keys(t.records)[0]||pupils[0]?.id||"";activePupil=null;chooseStudent(first);refresh();tab("saisie",document.querySelector('[data-tab=saisie]'))}
+function deleteTest(id){if(!confirm("Supprimer définitivement cet essai ?"))return;tests=tests.filter(t=>t.id!==id);if(activeTest===id){activeTest=null;marks={};activePupil=null}saveLocal();refresh();renderScores()}
+function editPupil(id){let p=pupils.find(x=>x.id===id);let n=prompt("Modifier le nom de l’élève :",p.name);if(n===null)return;if(!n.trim())return alert("Le nom ne peut pas être vide.");p.name=n.trim();saveLocal();refresh()}
+function deletePupil(id){if(!confirm("Supprimer cet élève et ses résultats dans les essais ?"))return;pupils=pupils.filter(p=>p.id!==id);tests.forEach(t=>delete t.records[id]);if(activePupil===id){activePupil=null;marks={}}saveLocal();refresh();renderScores()}
+function tab(id,btn){["dashboard","saisie","eleves","archives","statistiques"].forEach(x=>$(x).classList.toggle("hidden",x!==id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
+function bulletinHTML(p,rec,rank,totalCount){let c=calc(rec.marks),t=active(),m=t?.meta||currentMeta();return `<div style="font-family:Arial,sans-serif;color:#172638"><div style="text-align:center;border-bottom:2px solid #10243a;padding-bottom:10px"><h2 style="margin:0;color:#10243a">ÉCOLE ÉLÉMENTAIRE PATACOUR</h2><h3>RELEVÉ INDIVIDUEL DES NOTES</h3><b>${esc(m.examNo||"Essai")} · ${esc(m.className||"")}</b></div><p><b>Élève :</b> ${esc(p.name)} &nbsp; <b>Classe :</b> ${esc(m.className||"")}<br><b>Maître :</b> ${esc(m.teacher||"")} &nbsp; <b>Date :</b> ${esc(m.examDate||"")}<br><b>Année scolaire :</b> ${esc(m.year||"")}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left;background:#edf1f4;padding:7px">Rubrique</th><th style="padding:7px;background:#edf1f4">Note</th><th style="padding:7px;background:#edf1f4">Barème</th></tr></thead><tbody>${subjects.map(([n,max],i)=>`<tr><td style="border-bottom:1px solid #ddd;padding:6px">${n}</td><td style="text-align:center;border-bottom:1px solid #ddd;padding:6px">${rec.marks[i]??"—"}</td><td style="text-align:center;border-bottom:1px solid #ddd;padding:6px">${i===9&&rec.marks[i]===undefined?"—":max}</td></tr>`).join("")}</tbody></table><div style="display:flex;justify-content:space-between;margin-top:14px"><b>Total : ${fmt(c.total)} / ${c.max}</b><b>Moyenne : ${fmt(c.avg)} / 10</b><b>Rang : ${rank||"—"} / ${totalCount}</b></div><p><b>Proposition de passage :</b> ${esc(rec.promotion||"À décider")}<br><b>Appréciation :</b> ${esc(rec.custom||rating(c.avg))}</p><div style="display:flex;justify-content:space-between;margin-top:35px"><span>Signature du maître</span><span>Direction</span></div></div>`}
+function printCurrent(){persistCurrent();let p=pupils.find(x=>x.id===activePupil),r=active()?.records?.[activePupil];if(!p||!r)return alert("Enregistrez d’abord les notes de l’élève.");let arr=results(),rank=arr.findIndex(x=>x.id===activePupil)+1;$("printArea").innerHTML=bulletinHTML(p,r,rank,arr.length);window.print()}
+function printClass(){persistCurrent();let arr=results();if(!arr.length)return alert("Aucun résultat sauvegardé pour cet essai.");let t=active(),m=t.meta;$("printArea").innerHTML=`<h2 style="text-align:center">ÉCOLE ÉLÉMENTAIRE PATACOUR</h2><h3 style="text-align:center">RELEVÉ GÉNÉRAL DES NOTES — ${esc(m.examNo||"Essai")}</h3><p>Classe : ${esc(m.className||"")} · Maître : ${esc(m.teacher||"")} · Date : ${esc(m.examDate||"")}</p><table style="width:100%;border-collapse:collapse"><thead><tr><th>Rang</th><th>Élève</th><th>Total</th><th>Moyenne /10</th><th>Appréciation</th><th>Passage</th></tr></thead><tbody>${arr.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${fmt(x.total)} / ${x.max}</td><td>${fmt(x.avg)}</td><td>${esc(x.record.custom||rating(x.avg))}</td><td>${esc(x.record.promotion||"À décider")}</td></tr>`).join("")}</tbody></table>`;window.print()}
+function downloadCSV(){persistCurrent();let arr=results();if(!arr.length)return alert("Aucun résultat enregistré.");let head=["Rang","Élève",...subjects.map(s=>s[0]),"Total","Barème","Moyenne /10","Appréciation","Proposition de passage"];let rows=arr.map((x,i)=>[i+1,x.name,...subjects.map((s,j)=>x.record.marks[j]??""),x.total,x.max,fmt(x.avg),x.record.custom||rating(x.avg),x.record.promotion||"À décider"]);let csv=[head,...rows].map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");download(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),"evalia_resultats.csv")}
+function exportBackup(){persistCurrent();saveLocal();let data={app:"EVALIA",version:"2.0",school:"École Élémentaire Patacour",pupils,tests,exportedAt:new Date().toISOString()};download(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),"sauvegarde_evalia_patacour.json")}
+function restoreBackup(ev){let f=ev.target.files[0];if(!f)return;let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);if(!Array.isArray(d.pupils)||!Array.isArray(d.tests))throw 0;if(!confirm("Remplacer les données présentes par cette sauvegarde ?"))return;pupils=d.pupils;tests=d.tests;activeTest=tests[0]?.id||null;activePupil=null;marks={};saveLocal();refresh();renderScores();alert("Sauvegarde restaurée avec succès.")}catch(e){alert("Fichier de sauvegarde invalide.")}};rd.readAsText(f);ev.target.value=""}
+function download(blob,name){let a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function init(){try{pupils=JSON.parse(localStorage.getItem("evalia2_pupils")||"[]");tests=JSON.parse(localStorage.getItem("evalia2_tests")||"[]")}catch(e){pupils=[];tests=[]}$("examDate").value=new Date().toISOString().slice(0,10);activeTest=tests[0]?.id||null;if(activeTest){let t=active();metaFields.forEach(k=>$(k).value=t.meta[k]||"");activePupil=Object.keys(t.records)[0]||null;if(activePupil){let r=t.records[activePupil];marks={...r.marks};$("promotion").value=r.promotion||"À décider";$("customApp").value=r.custom||""}}renderScores();refresh()}
+if("serviceWorker"in navigator&&location.protocol!=="file:")addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).then(r=>r.update()).catch(()=>{}).catch(()=>{}));addEventListener("online",()=>$("net").textContent="Connecté · sauvegarde locale");addEventListener("offline",()=>$("net").textContent="Hors ligne · application disponible");init();
+</script></body></html>

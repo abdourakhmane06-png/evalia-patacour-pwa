@@ -1,0 +1,26 @@
+ÉVALIA — INSTALLATION PROPRE PWA
+École Élémentaire Patacour — Mode simple (une classe)
+
+CONTENU
+- index.html : application de gestion des essais.
+- manifest.webmanifest : identité et paramètres PWA.
+- sw.js : mise en cache pour le mode hors connexion.
+- icons/ : icônes Android et raccourci iOS.
+- vercel.json : en-têtes adaptés au déploiement Vercel.
+
+REPARTIR À ZÉRO
+1. Créez un nouveau dépôt GitHub nommé evalia-patacour-pwa.
+2. Décompressez ce ZIP.
+3. Téléversez TOUS les éléments contenus dans le dossier (index.html, manifest.webmanifest, sw.js, vercel.json et le dossier icons) directement à la racine du dépôt. Ne téléversez pas le dossier parent EVALIA_PWA_PROPRE comme un sous-dossier.
+4. Connectez ce nouveau dépôt à Vercel et déployez-le en preset Other, sans build command, output directory ".".
+5. Ouvrez le domaine HTTPS Vercel sur Chrome Android.
+6. Vérifiez les adresses /manifest.webmanifest, /sw.js et /icons/icon-192.png.
+7. Rechargez l'accueil, puis Chrome > menu ⋮ > Installer l'application (ou Ajouter à l'écran d'accueil).
+
+IMPORTANT POUR LE MODE HORS LIGNE
+Après le premier chargement en ligne, le service worker installe le cache de l'application. Ouvrez l'application au moins une fois en ligne avant de couper Internet.
+Les notes sont stockées localement dans le navigateur/appareil. Elles ne se synchronisent pas automatiquement entre appareils. Utilisez Sauvegarde complète régulièrement.
+Le bouton PDF utilise la boîte de dialogue d'impression du navigateur : choisissez « Enregistrer au format PDF ».
+
+SI UNE ANCIENNE PWA EST DÉJÀ INSTALLÉE
+Désinstallez l'ancienne icône ÉVALIA et effacez les données du site de l'ancien domaine avant d'installer la nouvelle application.
